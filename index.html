@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al Mashooq — Premium Attars & Keffiyeh | Jammu</title>
+  <meta name="description" content="Al Mashooq offers authentic, handcrafted premium attars, luxury oud fragrances, and Keffiyeh collection. 100% pure, alcohol-free, long-lasting perfume oils. Based in Jammu." />
+  <meta name="keywords" content="attar, oud, perfume oil, alcohol free perfume, Al Mashooq, Jammu attar, keffiyeh, premium attar" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="Al Mashooq.jpeg" type="image/jpeg" />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="home">
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="Al Mashooq.jpeg" alt="Al Mashooq Logo"
+          onerror="this.style.display='none'">
+        <div class="nav-logo-text">
+          <h1>AL MASHOOQ</h1>
+          <span>The Beloved</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="track.html">Track Order</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" title="Cart" id="cartIconBtn">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">🏠 Home</a>
+    <a href="shop.html">🛍️ Shop</a>
+    <a href="#about">👤 About</a>
+    <a href="#contact">📬 Contact</a>
+    <a href="track.html">🚚 Track Order</a>
+    <a href="cart.html">🛒 Cart</a>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✦ Premium Quality Since 2020 ✦</div>
+      <h2 class="hero-title">
+        <span class="line1">Discover the</span>
+        <span class="line2">Essence of Royalty</span>
+      </h2>
+      <p class="hero-subtitle">
+        Pure, handcrafted attars from the heart of Arabia.<br>
+        Alcohol-free. Long-lasting. Unforgettable.
+      </p>
+      <div class="hero-cta">
+        <a href="shop.html" class="btn btn-primary btn-lg">
+          <i class="fas fa-shopping-bag"></i> Explore Collection
+        </a>
+        <a href="https://wa.me/919149459286?text=Assalamu+Alaikum+Al+Mashooq!+I'd+like+to+know+more+about+your+attars."
+           class="btn btn-glass btn-lg" target="_blank">
+          <i class="fab fa-whatsapp"></i> Order on WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- Stats Bar inside Hero -->
+    <div class="hero-stats">
+      <div class="hero-stats-inner">
+        <div class="stat-item">
+          <div class="stat-num">16+</div>
+          <div class="stat-label">Fragrances</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Pure & Natural</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-num">4.9★</div>
+          <div class="stat-label">Avg Rating</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST BAR ============ -->
+  <div class="trust-bar">
+    <div class="trust-bar-inner">
+      <div class="trust-item">
+        <i class="fas fa-leaf"></i>
+        <span>100% Pure & Natural</span>
+      </div>
+      <div class="trust-item">
+        <i class="fas fa-ban"></i>
+        <span>Alcohol-Free</span>
+      </div>
+      <div class="trust-item">
+        <i class="fas fa-clock"></i>
+        <span>8-12 Hour Lasting</span>
+      </div>
+      <div class="trust-item">
+        <i class="fas fa-truck"></i>
+        <span>Free Delivery ₹599+</span>
+      </div>
+      <div class="trust-item">
+        <i class="fas fa-shield-alt"></i>
+        <span>Quality Guaranteed</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FEATURED PRODUCTS ============ -->
+  <section class="products-section" id="shop">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="eyebrow">Best Sellers</div>
+        <h2>Featured <span>Fragrances</span></h2>
+        <p>Our most loved attars, handpicked for you</p>
+      </div>
+
+      <div class="product-grid" id="featuredGrid">
+        <!-- Rendered by JS -->
+        <div class="spinner"></div>
+      </div>
+
+      <div style="text-align:center;margin-top:48px;" class="fade-in">
+        <a href="shop.html" class="btn btn-outline btn-lg">
+          View All Products <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY US ============ -->
+  <section class="why-us" id="why">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="eyebrow">Our Promise</div>
+        <h2>Why <span>Al Mashooq?</span></h2>
+        <p>We bring you the finest traditional attars with a promise of purity</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card fade-in">
+          <div class="why-icon"><i class="fas fa-seedling"></i></div>
+          <h3>Pure Ingredients</h3>
+          <p>Every attar is crafted from pure, natural botanical ingredients — no synthetics, no alcohol, no compromises.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon"><i class="fas fa-hand-sparkles"></i></div>
+          <h3>Handcrafted</h3>
+          <p>Small-batch production ensures every bottle receives personal attention and consistent quality.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon"><i class="fas fa-clock"></i></div>
+          <h3>Long Lasting</h3>
+          <p>Our attars last 8-12 hours on skin. One small drop is all you need for a full day of fragrance.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon"><i class="fas fa-shipping-fast"></i></div>
+          <h3>Pan-India Delivery</h3>
+          <p>Fast and secure delivery across India. Orders above ₹599 get free shipping, always.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon"><i class="fas fa-award"></i></div>
+          <h3>Authentic Quality</h3>
+          <p>Sourced directly from trusted Arabian and Indian producers. Genuine attars, every time.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon"><i class="fab fa-whatsapp"></i></div>
+          <h3>Personal Support</h3>
+          <p>WhatsApp us anytime for fragrance recommendations, order help, or any queries. We're always here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="eyebrow">Testimonials</div>
+        <h2>What Our <span>Customers Say</span></h2>
+        <p>Real reviews from real customers across India</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            "Oudh Al Mashooq is absolutely divine. I've tried many attars before but this one is on another level. The longevity is incredible — still smelling it after 10 hours!"
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">A</div>
+            <div>
+              <div class="testimonial-name">Arshad Khan</div>
+              <div class="testimonial-loc">Delhi</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            "Rose Al Mashooq is my absolute favourite. It's so authentic and pure — exactly what a real attar should smell like. Will definitely order again!"
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">F</div>
+            <div>
+              <div class="testimonial-name">Fatima Begum</div>
+              <div class="testimonial-loc">Lucknow</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            "Ordered Royal Bakhoor and Royal Oud — both are exceptional. Packaging was perfect and delivery was super fast. The WhatsApp ordering was so easy and convenient!"
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">M</div>
+            <div>
+              <div class="testimonial-name">Mohammad Bilal</div>
+              <div class="testimonial-loc">Srinagar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="why-us" id="about" style="background:var(--deep)">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="eyebrow">Our Story</div>
+        <h2>About <span>Al Mashooq</span></h2>
+        <p>Where Fragrance Meets Elegance</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:900px;margin:0 auto;"
+           class="about-inner">
+        <div class="fade-in" style="text-align:left;">
+          <h3 style="font-family:var(--font-display);font-size:28px;color:var(--cream);margin-bottom:16px;">
+            Our Story
+          </h3>
+          <p style="color:var(--text-mid);font-size:15px;line-height:1.9;margin-bottom:16px;">
+            Al Mashooq — meaning "The Beloved" — was born from a deep passion for authentic Arabian fragrances.
+            Based in <strong style="color:var(--amber)">Jammu</strong>, we curate only the finest attars
+            sourced from trusted Arabian and Indian perfumers.
+          </p>
+          <p style="color:var(--text-mid);font-size:15px;line-height:1.9;margin-bottom:24px;">
+            Our mission is simple: bring you 100% pure, alcohol-free, long-lasting attars at honest prices.
+            Every bottle is a promise of quality, authenticity, and the timeless art of traditional perfumery.
+          </p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="shop.html" class="btn btn-primary">Shop Now</a>
+            <a href="https://www.instagram.com/sajad_says" target="_blank" class="btn btn-outline">
+              <i class="fab fa-instagram"></i> Follow Us
+            </a>
+          </div>
+        </div>
+
+        <div class="fade-in" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;text-align:center;box-shadow:var(--shadow-card);">
+            <div style="font-size:36px;font-weight:700;color:var(--amber);font-family:var(--font-display);">16+</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px;">Unique Fragrances</div>
+          </div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;text-align:center;box-shadow:var(--shadow-card);">
+            <div style="font-size:36px;font-weight:700;color:var(--amber);font-family:var(--font-display);">500+</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px;">Happy Customers</div>
+          </div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;text-align:center;box-shadow:var(--shadow-card);">
+            <div style="font-size:36px;font-weight:700;color:var(--amber);font-family:var(--font-display);">100%</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px;">Pure & Natural</div>
+          </div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;text-align:center;box-shadow:var(--shadow-card);">
+            <div style="font-size:36px;font-weight:700;color:var(--amber);font-family:var(--font-display);">5★</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px;">Average Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="eyebrow">Contact Us</div>
+        <h2>Get <span>In Touch</span></h2>
+        <p>We'd love to hear from you</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info fade-in">
+          <h3>We're Here For You</h3>
+          <p>
+            Whether you need help choosing a fragrance, have a question about your order,
+            or just want to say salam — we're always happy to hear from you!
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-detail-item">
+              <i class="fab fa-whatsapp"></i>
+              <div>
+                <div style="font-weight:600;color:var(--cream);margin-bottom:2px;">WhatsApp</div>
+                <a href="https://wa.me/919149459286" target="_blank"
+                   style="color:var(--amber);">+91 91494 59286</a>
+              </div>
+            </div>
+            <div class="contact-detail-item">
+              <i class="fas fa-envelope"></i>
+              <div>
+                <div style="font-weight:600;color:var(--cream);margin-bottom:2px;">Email</div>
+                <a href="mailto:razia27sajad2003@gmail.com"
+                   style="color:var(--amber);">razia27sajad2003@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-detail-item">
+              <i class="fab fa-instagram"></i>
+              <div>
+                <div style="font-weight:600;color:var(--cream);margin-bottom:2px;">Instagram</div>
+                <a href="https://www.instagram.com/sajad_says" target="_blank"
+                   style="color:var(--amber);">@sajad_says</a>
+              </div>
+            </div>
+            <div class="contact-detail-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <div style="font-weight:600;color:var(--cream);margin-bottom:2px;">Location</div>
+                <span style="color:var(--text-mid);">Jammu, Jammu & Kashmir, India</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <a href="https://www.instagram.com/sajad_says" target="_blank"
+               class="social-link" title="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://wa.me/919149459286" target="_blank"
+               class="social-link" title="WhatsApp">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="mailto:razia27sajad2003@gmail.com"
+               class="social-link" title="Email">
+              <i class="fas fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-card fade-in">
+          <h3>Send a Message</h3>
+          <form id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="contact-name">Your Name *</label>
+              <input type="text" id="contact-name" class="form-control"
+                placeholder="Enter your name" required />
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Email Address</label>
+              <input type="email" id="contact-email" class="form-control"
+                placeholder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="contact-phone">WhatsApp / Phone</label>
+              <input type="tel" id="contact-phone" class="form-control"
+                placeholder="+91 XXXXX XXXXX" />
+            </div>
+            <div class="form-group">
+              <label for="contact-message">Message *</label>
+              <textarea id="contact-message" class="form-control" rows="4"
+                placeholder="Tell us how we can help you..." required></textarea>
+            </div>
+            <button type="submit" id="contactSubmitBtn" class="btn btn-primary btn-full">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="Al Mashooq.jpeg" alt="Al Mashooq"
+              onerror="this.style.display='none'">
+            <h2>AL MASHOOQ</h2>
+          </div>
+          <p>
+            Pure, handcrafted attars from the heart of Arabia. Bringing authentic fragrance
+            tradition to your doorstep — alcohol-free, long-lasting, unforgettable.
+          </p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/sajad_says" target="_blank" class="social-link">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://wa.me/919149459286" target="_blank" class="social-link">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="mailto:razia27sajad2003@gmail.com" class="social-link">
+              <i class="fas fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="shop.html">All Attars</a></li>
+            <li><a href="shop.html?cat=premium">Premium Attars</a></li>
+            <li><a href="shop.html?cat=luxury">Luxury Attars</a></li>
+            <li><a href="shop.html?cat=budget">Budget-Friendly</a></li>
+            <li><a href="shop.html?cat=keffiyeh">Keffiyeh Collection</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="https://wa.me/919149459286" target="_blank">WhatsApp Order</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="cart.html">My Cart</a></li>
+            <li><a href="track.html">Track Order</a></li>
+            <li><a href="returns.html">Returns & Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="https://wa.me/919149459286" target="_blank">+91 91494 59286</a></li>
+            <li><a href="mailto:razia27sajad2003@gmail.com">razia27sajad2003@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/sajad_says" target="_blank">@sajad_says</a></li>
+            <li><a href="#">Jammu, J&K, India</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 <span>Al Mashooq</span>. All rights reserved. Made with ❤️ in Jammu. <a href="admin.html" style="opacity: 0.15; font-size: 11px; margin-left: 8px; color: inherit;" title="Staff Login">🔑 Admin</a></p>
+        <p>Secure Payments by <span>Razorpay</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+
+  <!-- Responsive about grid -->
+  <style>
+    @media (max-width: 768px) {
+      .about-inner { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</body>
+</html>

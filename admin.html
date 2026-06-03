@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Al Mashooq</title>
+  <link rel="icon" href="Al Mashooq.jpeg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Admin aesthetics: Chocolate dark base for professional dashboard contrasts */
+    body { background-color: #0c0806; color: #fcf9f2; }
+    
+    .lock-screen {
+      position: fixed; inset: 0; background: #0c0806; z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; text-align: center; padding: 24px;
+    }
+    .lock-card {
+      background: #18110a; border: 1.5px solid #d4af37; border-radius: var(--r);
+      padding: 44px 36px; max-width: 400px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+    .lock-card h2 { font-family: var(--font-display); color: #d4af37; margin-bottom: 12px; font-size: 26px; }
+    .lock-input {
+      width: 100%; background: #0c0806; border: 1px solid #523520; color: white;
+      padding: 12px 18px; border-radius: var(--r-sm); font-size: 18px; text-align: center;
+      letter-spacing: 4px; font-weight: bold; margin-bottom: 20px; outline: none;
+    }
+    
+    .admin-container { max-width: 1300px; margin: 0 auto; padding: 40px 24px; }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 36px; border-bottom: 1px solid #342213; padding-bottom: 20px; }
+    .admin-header h1 { font-family: var(--font-display); font-size: 32px; color: #d4af37; }
+    
+    /* Metrics Grid */
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; margin-bottom: 36px; }
+    .metric-card {
+      background: #18110a; border: 1px solid #342213; border-radius: var(--r);
+      padding: 24px; display: flex; flex-direction: column; position: relative;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .metric-label { font-size: 11px; font-weight: 700; color: #8A6E50; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; }
+    .metric-value { font-size: 32px; font-weight: 700; color: #fcf9f2; font-family: var(--font-display); }
+    .metric-trend { font-size: 12px; margin-top: 6px; font-weight: 500; }
+    .metric-trend.up { color: var(--success); }
+    .metric-trend.down { color: var(--danger); }
+    
+    /* Section Tabs */
+    .tab-nav { display: flex; gap: 14px; margin-bottom: 24px; }
+    .tab-btn {
+      background: #18110a; border: 1px solid #342213; color: #8A6E50;
+      padding: 12px 24px; border-radius: var(--r-sm); font-size: 14px; font-weight: 600;
+      transition: all var(--trans);
+    }
+    .tab-btn.active { background: #d4af37; color: #0c0806; border-color: #d4af37; }
+    
+    /* Tables styling */
+    .table-container { background: #18110a; border: 1px solid #342213; border-radius: var(--r); overflow-x: auto; margin-bottom: 24px; }
+    .admin-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13.5px; }
+    .admin-table th { background: #211609; padding: 16px 20px; font-weight: 600; color: #d4af37; border-bottom: 1.5px solid #342213; text-transform: uppercase; font-size: 11px; letter-spacing: 1px; }
+    .admin-table td { padding: 16px 20px; border-bottom: 1px solid #211609; vertical-align: middle; }
+    .admin-table tr:hover { background: #211609; }
+    
+    /* Inputs inside table */
+    .status-select { background: #0c0806; border: 1px solid #523520; color: white; padding: 6px 12px; border-radius: 4px; font-size: 12px; cursor: pointer; }
+    .track-txt { background: #0c0806; border: 1px solid #523520; color: white; padding: 6px 12px; border-radius: 4px; font-size: 12px; width: 140px; }
+    
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    }
+    .badge-pending { background: rgba(212,175,55,0.15); color: #d4af37; border: 1px solid rgba(212,175,55,0.3); }
+    .badge-shipped { background: rgba(154,79,42,0.15); color: #BF7050; border: 1px solid rgba(154,79,42,0.3); }
+    .badge-delivered { background: rgba(42,144,85,0.15); color: #2A9055; border: 1px solid rgba(42,144,85,0.3); }
+  </style>
+</head>
+<body>
+
+  <!-- Lock Screen Overlay -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <i class="fas fa-shield-alt" style="font-size: 48px; color: #d4af37; margin-bottom: 16px;"></i>
+      <h2>Al Mashooq Admin</h2>
+      <p style="font-size:12px;color:#8A6E50;margin-bottom:24px;">Enter security passcode to unlock financial statements and active orders dashboard.</p>
+      
+      <input type="password" id="passcodeInput" class="lock-input" placeholder="••••" maxlength="4" autofocus />
+      <button class="btn btn-primary btn-full" onclick="unlockAdmin()">
+        <i class="fas fa-lock-open"></i> Unlock Dashboard
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN DASHBOARD CONTENT -->
+  <div class="admin-container hidden" id="adminContent">
+    
+    <div class="admin-header">
+      <div>
+        <h1>Al Mashooq <span>Admin Portal</span></h1>
+        <p style="font-size: 13px; color: #8A6E50; margin-top: 4px;">Track perfume sales, order statuses, and real-time business profits.</p>
+      </div>
+      <div style="display:flex;gap:12px;">
+        <button class="btn btn-primary" onclick="exportToCSV()">
+          <i class="fas fa-file-excel"></i> Export Sales (CSV)
+        </button>
+        <button class="btn btn-outline" onclick="lockPortal()">
+          <i class="fas fa-sign-out-alt"></i> Lock Portal
+        </button>
+      </div>
+    </div>
+
+    <!-- METRICS GRID -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <span class="metric-label">Total Orders</span>
+        <span class="metric-value" id="valTotalOrders">0</span>
+        <span class="metric-trend up" id="lblOrderPerf">Verified Payments</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Gross Revenue</span>
+        <span class="metric-value" id="valRevenue">₹0</span>
+        <span class="metric-trend up"><i class="fas fa-arrow-up"></i> Inflow via Razorpay</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Sourcing Cost</span>
+        <span class="metric-value" id="valCost">₹0</span>
+        <span class="metric-trend down" id="lblShippingEstimate"><i class="fas fa-truck"></i> Inc. ₹40 shipping/order</span>
+      </div>
+      <div class="metric-card" style="border-color:#2a9055;">
+        <span class="metric-label">Net Profit / Loss</span>
+        <span class="metric-value" id="valProfit" style="color:#2a9055;">₹0</span>
+        <span class="metric-trend up" id="lblMargin">100% Margin</span>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tab-nav">
+      <button class="tab-btn active" id="tabOrdersBtn" onclick="switchTab('orders')">
+        <i class="fas fa-box-open" style="margin-right:6px;"></i> Active Orders (<span id="countOrders">0</span>)
+      </button>
+      <button class="tab-btn" id="tabReturnsBtn" onclick="switchTab('returns')">
+        <i class="fas fa-undo-alt" style="margin-right:6px;"></i> Return Requests (<span id="countReturns">0</span>)
+      </button>
+    </div>
+
+    <!-- TAB 1: ORDERS TABLE -->
+    <div id="tabOrders" class="table-container">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Order ID</th>
+            <th>Customer & Address</th>
+            <th>Fragrances (Size)</th>
+            <th>Price Paid</th>
+            <th>Sourcing Cost</th>
+            <th>Status</th>
+            <th>Courier Tracking</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTableBody">
+          <!-- Rendered dynamically -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TAB 2: RETURNS TABLE -->
+    <div id="tabReturns" class="table-container hidden">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Return ID</th>
+            <th>Order ID</th>
+            <th>Customer Details</th>
+            <th>Reason</th>
+            <th>Explanation</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="returnsTableBody">
+          <!-- Rendered dynamically -->
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const ADMIN_PIN = '1234';
+
+    // Unlock function
+    window.unlockAdmin = function() {
+      const pin = document.getElementById('passcodeInput').value;
+      if (pin === ADMIN_PIN) {
+        document.getElementById('lockScreen').classList.add('hidden');
+        document.getElementById('adminContent').classList.remove('hidden');
+        loadData();
+      } else {
+        showToast('Incorrect security PIN.', 'error');
+        document.getElementById('passcodeInput').value = '';
+      }
+    };
+
+    // Auto trigger on pressing Enter in input
+    document.getElementById('passcodeInput').addEventListener('keyup', (e) => {
+      if (e.key === 'Enter') unlockAdmin();
+    });
+
+    window.lockPortal = function() {
+      document.getElementById('lockScreen').classList.remove('hidden');
+      document.getElementById('adminContent').classList.add('hidden');
+      document.getElementById('passcodeInput').value = '';
+    };
+
+    // Tab switcher
+    window.switchTab = function(tabName) {
+      document.getElementById('tabOrdersBtn').classList.toggle('active', tabName === 'orders');
+      document.getElementById('tabReturnsBtn').classList.toggle('active', tabName === 'returns');
+      
+      document.getElementById('tabOrders').classList.toggle('hidden', tabName !== 'orders');
+      document.getElementById('tabReturns').classList.toggle('hidden', tabName !== 'returns');
+    };
+
+    // Main loader
+    window.loadData = function() {
+      const orders = JSON.parse(localStorage.getItem('alm_orders') || '[]');
+      const returns = JSON.parse(localStorage.getItem('alm_returns') || '[]');
+      
+      document.getElementById('countOrders').textContent = orders.length;
+      document.getElementById('countReturns').textContent = returns.length;
+
+      // Metrics computations
+      let totalRevenue = 0;
+      let totalCost    = 0;
+
+      orders.forEach(o => {
+        totalRevenue += o.amount;
+        let orderCost = 40; // Shipping base fee to packaging
+        
+        o.items.forEach(item => {
+          const prod = PRODUCTS.find(p => p.id === item.productId);
+          if (prod) {
+            const sizeObj = prod.sizes.find(s => s.label === item.size);
+            orderCost += (sizeObj && sizeObj.costPrice ? sizeObj.costPrice : (item.price * 0.5)) * item.qty;
+          } else {
+            orderCost += (item.price * 0.5) * item.qty;
+          }
+        });
+        totalCost += orderCost;
+      });
+
+      const netProfit = totalRevenue - totalCost;
+
+      document.getElementById('valTotalOrders').textContent = orders.length;
+      document.getElementById('valRevenue').textContent = '₹' + totalRevenue;
+      document.getElementById('valCost').textContent = '₹' + totalCost;
+      
+      const profitEl = document.getElementById('valProfit');
+      profitEl.textContent = '₹' + netProfit;
+      if (netProfit < 0) {
+        profitEl.style.color = '#c83030';
+      } else {
+        profitEl.style.color = '#2a9055';
+      }
+
+      // Render Orders
+      const orderTBody = document.getElementById('ordersTableBody');
+      if (!orders.length) {
+        orderTBody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:40px;color:#8A6E50;">No orders placed yet. Placed orders will automatically show here in real-time.</td></tr>`;
+      } else {
+        // Show newest orders first
+        orderTBody.innerHTML = [...orders].reverse().map(o => {
+          let oCost = 40;
+          o.items.forEach(item => {
+            const prod = PRODUCTS.find(p => p.id === item.productId);
+            if (prod) {
+              const sizeObj = prod.sizes.find(s => s.label === item.size);
+              oCost += (sizeObj && sizeObj.costPrice ? sizeObj.costPrice : (item.price * 0.5)) * item.qty;
+            } else {
+              oCost += (item.price * 0.5) * item.qty;
+            }
+          });
+
+          const itemsText = o.items.map(i => `${i.name} (<strong>${i.size}</strong>) x${i.qty}`).join('<br>');
+          const currentStatus = o.status || 'Pending';
+          
+          return `
+            <tr id="order-row-${o.orderId}">
+              <td>${new Date(o.timestamp).toLocaleDateString('en-IN')}</td>
+              <td style="font-weight:700;color:#d4af37;">${o.orderId}</td>
+              <td>
+                <strong>${o.customer.name}</strong><br>
+                <a href="https://wa.me/${o.customer.phone}" target="_blank" style="color:#25d366;font-size:12px;">
+                  <i class="fab fa-whatsapp"></i> ${o.customer.phone}
+                </a><br>
+                <span style="font-size:11px;color:#8A6E50;">${o.customer.address}, ${o.customer.pincode}</span>
+              </td>
+              <td>${itemsText}</td>
+              <td style="font-weight:700;color:#fcf9f2;">₹${o.amount}</td>
+              <td style="color:#8A6E50;">₹${oCost}</td>
+              <td>
+                <select class="status-select" onchange="updateOrderStatus('${o.orderId}', this.value)">
+                  <option value="Pending" ${currentStatus === 'Pending' ? 'selected' : ''}>Pending Placed</option>
+                  <option value="Prepared" ${currentStatus === 'Prepared' ? 'selected' : ''}>Blending/Prepared</option>
+                  <option value="Shipped" ${currentStatus === 'Shipped' ? 'selected' : ''}>Shipped Courier</option>
+                  <option value="Delivered" ${currentStatus === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                  <option value="Returned" ${currentStatus === 'Returned' ? 'selected' : ''}>Returned</option>
+                </select>
+              </td>
+              <td>
+                <input type="text" class="track-txt" placeholder="Delhivery Tracking Link" 
+                  value="${o.trackingLink || ''}" onchange="updateOrderTracking('${o.orderId}', this.value)" />
+              </td>
+              <td>
+                <button class="btn btn-sm btn-danger" onclick="deleteOrder('${o.orderId}')" style="padding:6px 12px;font-size:11px;">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Render Returns
+      const returnsTBody = document.getElementById('returnsTableBody');
+      if (!returns.length) {
+        returnsTBody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:40px;color:#8A6E50;">No return requests logged.</td></tr>`;
+      } else {
+        returnsTBody.innerHTML = [...returns].reverse().map(r => `
+          <tr>
+            <td>${new Date(r.timestamp).toLocaleDateString('en-IN')}</td>
+            <td style="font-weight:700;color:#BF7050;">${r.returnId}</td>
+            <td style="font-weight:700;color:#d4af37;">${r.orderId}</td>
+            <td>
+              <strong>${r.name}</strong><br>
+              <a href="https://wa.me/${r.phone}" target="_blank" style="color:#25d366;font-size:12px;">
+                <i class="fab fa-whatsapp"></i> ${r.phone}
+              </a><br>
+              <span style="font-size:11px;color:#8A6E50;">${r.email || ''}</span>
+            </td>
+            <td><span class="badge badge-shipped">${r.reason}</span></td>
+            <td style="max-width:200px;font-size:12px;color:#8A6E50;">${r.comments}</td>
+            <td>
+              <select class="status-select" onchange="updateReturnStatus('${r.returnId}', this.value)">
+                <option value="Pending" ${r.status === 'Pending' ? 'selected' : ''}>Pending Request</option>
+                <option value="Approved" ${r.status === 'Approved' ? 'selected' : ''}>Pickup Approved</option>
+                <option value="Refunded" ${r.status === 'Refunded' ? 'selected' : ''}>Refunded</option>
+                <option value="Rejected" ${r.status === 'Rejected' ? 'selected' : ''}>Rejected</option>
+              </select>
+            </td>
+            <td>
+              <button class="btn btn-sm btn-danger" onclick="deleteReturn('${r.returnId}')" style="padding:6px 12px;font-size:11px;">
+                <i class="fas fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+    };
+
+    // Update Statuses
+    window.updateOrderStatus = function(orderId, val) {
+      const orders = JSON.parse(localStorage.getItem('alm_orders') || '[]');
+      const idx = orders.findIndex(o => o.orderId === orderId);
+      if (idx > -1) {
+        orders[idx].status = val;
+        localStorage.setItem('alm_orders', JSON.stringify(orders));
+        showToast(`Order status updated to: ${val}`, 'success');
+        loadData();
+      }
+    };
+
+    window.updateOrderTracking = function(orderId, link) {
+      const orders = JSON.parse(localStorage.getItem('alm_orders') || '[]');
+      const idx = orders.findIndex(o => o.orderId === orderId);
+      if (idx > -1) {
+        orders[idx].trackingLink = link;
+        // Parse Tracking ID out of Delhivery or couriers links if possible
+        if (link.includes('track/package/')) {
+          orders[idx].trackingId = link.split('track/package/')[1];
+          orders[idx].courierName = 'Delhivery Express';
+        } else if (link) {
+          orders[idx].trackingId = link.match(/\d+/) ? link.match(/\d+/)[0] : 'Check link';
+          orders[idx].courierName = 'Courier Partner';
+        }
+        localStorage.setItem('alm_orders', JSON.stringify(orders));
+        showToast('Tracking details updated.', 'success');
+      }
+    };
+
+    window.updateReturnStatus = function(returnId, val) {
+      const returns = JSON.parse(localStorage.getItem('alm_returns') || '[]');
+      const idx = returns.findIndex(r => r.returnId === returnId);
+      if (idx > -1) {
+        returns[idx].status = val;
+        localStorage.setItem('alm_returns', JSON.stringify(returns));
+        showToast(`Return status changed to: ${val}`, 'success');
+        loadData();
+      }
+    };
+
+    // Deleters
+    window.deleteOrder = function(orderId) {
+      if (!confirm('Are you sure you want to delete/archive this order?')) return;
+      const orders = JSON.parse(localStorage.getItem('alm_orders') || '[]');
+      const filtered = orders.filter(o => o.orderId !== orderId);
+      localStorage.setItem('alm_orders', JSON.stringify(filtered));
+      showToast('Order removed.', 'success');
+      loadData();
+    };
+
+    window.deleteReturn = function(returnId) {
+      if (!confirm('Are you sure you want to delete this return request?')) return;
+      const returns = JSON.parse(localStorage.getItem('alm_returns') || '[]');
+      const filtered = returns.filter(r => r.returnId !== returnId);
+      localStorage.setItem('alm_returns', JSON.stringify(filtered));
+      showToast('Return request deleted.', 'success');
+      loadData();
+    };
+
+    // Export to CSV
+    window.exportToCSV = function() {
+      const orders = JSON.parse(localStorage.getItem('alm_orders') || '[]');
+      if (!orders.length) {
+        showToast('No orders to export.', 'error');
+        return;
+      }
+
+      // CSV Headers
+      let csvContent = "data:text/csv;charset=utf-8,";
+      csvContent += "Date,Order ID,Customer Name,Phone,Email,Pincode,Address,Items Scent & Sizes,Revenue (Price Paid),Sourcing Cost,Profit,Shipping Status,Tracking Link,Razorpay Payment ID\r\n";
+
+      orders.forEach(o => {
+        let orderCost = 40; // Shipping base fee to packaging
+        o.items.forEach(item => {
+          const prod = PRODUCTS.find(p => p.id === item.productId);
+          if (prod) {
+            const sizeObj = prod.sizes.find(s => s.label === item.size);
+            orderCost += (sizeObj && sizeObj.costPrice ? sizeObj.costPrice : (item.price * 0.5)) * item.qty;
+          } else {
+            orderCost += (item.price * 0.5) * item.qty;
+          }
+        });
+        const profit = o.amount - orderCost;
+        
+        const dateStr = new Date(o.timestamp).toLocaleDateString('en-IN');
+        const itemsStr = o.items.map(i => `${i.name} (${i.size}) x${i.qty}`).join(' | ');
+        const addressClean = `${o.customer.address}`.replace(/,/g, ' '); // Avoid CSV breakup
+
+        const row = [
+          dateStr,
+          o.orderId,
+          o.customer.name,
+          o.customer.phone,
+          o.customer.email || '',
+          o.customer.pincode,
+          `"${addressClean}"`,
+          `"${itemsStr}"`,
+          o.amount,
+          orderCost,
+          profit,
+          o.status || 'Pending',
+          o.trackingLink || '',
+          o.paymentId
+        ].join(",");
+        
+        csvContent += row + "\r\n";
+      });
+
+      // Download trigger
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", `Al_Mashooq_Orders_Sales_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Sales records downloaded as CSV!', 'success');
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AL MASHOOQ - Premium Attars</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+  <style>
+    /* Simple inline styles for menu button dropdown */
+    .menu-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 8px 16px;
+      background-color: #222;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .menu-dropdown {
+      display: none;
+      position: absolute;
+      top: 60px;
+      right: 20px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      width: 200px;
+      z-index: 1000;
+    }
+
+    .menu-dropdown a {
+      display: block;
+      padding: 10px;
+      color: black;
+      text-decoration: none;
+      border-bottom: 1px solid #ddd;
+      font-weight: 500;
+    }
+
+    .menu-dropdown a:hover {
+      background-color: #f5f5f5;
+    }
+
+    .menu-dropdown.show {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 🔝 HEADER with Logo + Menu -->
+  <header>
+    <div class="logo">
+      <img src="AL MASHOOQ.jpeg" alt="AL MASHOOQ Logo">
+      <h1>AL-MASHOOQ<br><span>The Beloved</span></h1>
+    </div>
+
+    <!-- Menu button -->
+    <button class="menu-btn" id="menuButton">☰ Menu</button>
+  </header>
+
+  <!-- MENU DROPDOWN LINKS -->
+  <div class="menu-dropdown" id="menuDropdown">
+    <a href="#home">Home</a>
+    <a href="#premium">Premium Attars</a>
+    <a href="#luxury">Luxury Attars</a>
+    <a href="#budget">Budget-Friendly Attars</a>
+    <a href="#keffiyeh">Keffiyeh Collection</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h2>Discover the Essence of Royalty</h2>
+      <p>Pure, long-lasting, and unforgettable attars, Keffiyah with love.</p>
+      <a href="#shop" class="btn">Explore Collection</a>
+    </div>
+  </section>
+
+  <!-- PREMIUM ATTARS SECTION -->
+  <section class="shop" id="premium">
+    <div class="section-title">
+      <h2>Premium Attars</h2>
+      <p>Our handpicked luxurious attars crafted to perfection.</p>
+    </div>
+    <div class="product-grid">
+      <a href="product.html?id=1" class="product-card">
+        <img src="images/attar1.jpeg" alt="Oudh Al Mashooq">
+        <h3>Oudh Al Mashooq</h3>
+        <p class="price">₹499</p>
+      </a>
+      <a href="product.html?id=2" class="product-card">
+        <img src="images/attar2.jpeg" alt="Rose Al Mashooq">
+        <h3>Rose Al Mashooq</h3>
+        <p class="price">₹449</p>
+      </a>
+      <a href="product.html?id=3" class="product-card">
+        <img src="images/attar3.jpeg" alt="Velvet Musk">
+        <h3>Velvet Musk</h3>
+        <p class="price">₹599</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- LUXURY ATTARS SECTION -->
+  <section class="shop" id="luxury">
+    <div class="section-title">
+      <h2>Luxury Attars</h2>
+      <p>For those who desire elegance and royal aroma.</p>
+    </div>
+    <div class="product-grid">
+      <a href="product.html?id=4" class="product-card">
+        <img src="images/attar4.jpeg" alt="Amber Wood">
+        <h3>Amber Wood</h3>
+        <p class="price">₹699</p>
+      </a>
+      <a href="product.html?id=5" class="product-card">
+        <img src="images/attar5.jpeg" alt="Sandal Essence">
+        <h3>Sandal Essence</h3>
+        <p class="price">₹549</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- BUDGET FRIENDLY ATTARS -->
+  <section class="shop" id="budget">
+    <div class="section-title">
+      <h2>Budget-Friendly Attars</h2>
+      <p>Affordable fragrances, uncompromised quality.</p>
+    </div>
+    <div class="product-grid">
+      <a href="product.html?id=9" class="product-card">
+        <img src="images/attar9.jpeg" alt="Jasmine Soul">
+        <h3>Jasmine Soul</h3>
+        <p class="price">₹399</p>
+      </a>
+      <a href="product.html?id=10" class="product-card">
+        <img src="images/attar10.jpeg" alt="Heaven Dew">
+        <h3>Heaven Dew</h3>
+        <p class="price">₹449</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- KEFFIYEH COLLECTION -->
+  <section class="shop" id="keffiyeh">
+    <div class="section-title">
+      <h2>Keffiyeh Collection</h2>
+      <p>"Embrace tradition and identity with the timeless elegance of the Keffiyeh."</p>
+    </div>
+    <div class="product-grid">
+      <a href="product.html?id=11" class="product-card">
+        <img src="images/attar11.jpeg" alt="Royal Bakhoor">
+        <h3>Royal Bakhoor</h3>
+        <p class="price">₹749</p>
+      </a>
+      <a href="product.html?id=12" class="product-card">
+        <img src="images/attar12.jpeg" alt="Zafran Musk">
+        <h3>Zafran Musk</h3>
+        <p class="price">₹679</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT US -->
+  <section class="about" id="about">
+    <div class="about-title">
+      <h2>👤 About Us</h2>
+      <p class="subtitle">Welcome to <span>Al Mashooq</span> – Where Fragrance Meets Elegance</p>
+    </div>
+    <div class="about-content">
+      <div class="about-box">
+        <h3>Story Behind Al Mashooq</h3>
+        <p>Many people struggle to find authentic attars online... (your about text remains same)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="contact-section">
+    <h2 class="section-title">📬 Contact Us</h2>
+    <form id="contactForm" class="contact-form">
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+    <div class="map-container">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18..." width="100%" height="300" style="border:0;" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p class="copy">&copy; 2025 Al Mashooq. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Toggle menu dropdown
+    const menuButton = document.getElementById('menuButton');
+    const menuDropdown = document.getElementById('menuDropdown');
+
+    menuButton.addEventListener('click', () => {
+      menuDropdown.classList.toggle('show');
+    });
+
+    // Close dropdown when clicking outside
+    window.addEventListener('click', (e) => {
+      if (!menuButton.contains(e.target) && !menuDropdown.contains(e.target)) {
+        menuDropdown.classList.remove('show');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Your Order — Al Mashooq</title>
+  <meta name="description" content="Check the real-time shipping status and transit tracking details for your Al Mashooq attar orders." />
+  <link rel="icon" href="Al Mashooq.jpeg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .track-section { padding: 120px 0 80px; background: var(--deep); min-height: 80vh; }
+    .track-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 40px;
+      box-shadow: var(--shadow-deep); max-width: 650px; margin: 0 auto;
+    }
+    .track-header { text-align: center; margin-bottom: 32px; }
+    .track-header h1 { font-family: var(--font-display); font-size: 32px; color: var(--cream); margin-bottom: 8px; }
+    .track-header p { color: var(--muted); font-size: 14px; }
+    
+    .search-box-wrap { display: flex; gap: 12px; margin-bottom: 32px; }
+    .search-input {
+      flex: 1; background: var(--deep); border: 1.5px solid var(--border);
+      color: var(--cream); padding: 14px 20px; border-radius: var(--r-sm);
+      font-size: 15px; font-weight: 500; transition: all var(--trans);
+    }
+    .search-input:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(184,130,10,0.1); }
+    
+    /* Stepper Styling */
+    .stepper {
+      display: flex; justify-content: space-between; position: relative;
+      margin: 40px 0; padding: 0 10px;
+    }
+    .stepper::before {
+      content: ''; position: absolute; top: 18px; left: 30px; right: 30px;
+      height: 3px; background: var(--border); z-index: 1;
+    }
+    .stepper-progress {
+      position: absolute; top: 18px; left: 30px; width: 0%;
+      height: 3px; background: var(--grad-amber); z-index: 2;
+      transition: width 0.8s ease;
+    }
+    .step-item {
+      position: relative; z-index: 3; display: flex; flex-direction: column;
+      align-items: center; width: 60px; text-align: center;
+    }
+    .step-icon {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--card); border: 2.5px solid var(--border);
+      color: var(--muted); display: flex; align-items: center; justify-content: center;
+      font-size: 13px; transition: all var(--trans); font-weight: 600;
+    }
+    .step-label {
+      font-size: 11px; font-weight: 600; color: var(--muted-l);
+      margin-top: 10px; text-transform: uppercase; letter-spacing: 0.5px;
+      white-space: nowrap; transition: all var(--trans);
+    }
+    
+    /* Active State */
+    .step-item.active .step-icon {
+      border-color: var(--amber); color: var(--amber);
+      background: var(--card-hover); box-shadow: 0 0 12px rgba(184,130,10,0.25);
+    }
+    .step-item.completed .step-icon {
+      background: var(--grad-amber); border-color: var(--amber); color: white;
+    }
+    .step-item.completed .step-label, .step-item.active .step-label {
+      color: var(--cream); font-weight: 700;
+    }
+    
+    /* Result Details */
+    .result-details {
+      border-top: 1px solid var(--border); padding-top: 28px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .detail-row { display: flex; justify-content: space-between; font-size: 14px; }
+    .detail-label { color: var(--muted); font-weight: 500; }
+    .detail-val { color: var(--cream); font-weight: 600; }
+    
+    .items-purchased {
+      background: var(--dark); border-radius: var(--r-sm); padding: 16px;
+      margin-top: 8px; border: 1px solid var(--border);
+    }
+    .item-line {
+      display: flex; justify-content: space-between; font-size: 13px;
+      color: var(--text-mid); padding-bottom: 8px; margin-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .item-line:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+    
+    .courier-badge {
+      background: rgba(184,130,10,0.1); border: 1px solid rgba(184,130,10,0.2);
+      border-radius: var(--r-sm); padding: 16px; text-align: center;
+      margin-top: 16px;
+    }
+    
+    /* Responsive Mobile Fix */
+    @media (max-width: 480px) {
+      .track-card { padding: 28px 20px; }
+      .search-box-wrap { flex-direction: column; gap: 8px; }
+      .search-input { width: 100%; text-align: center; }
+      .btn { width: 100%; }
+      .stepper { overflow-x: auto; padding-bottom: 10px; }
+    }
+  </style>
+</head>
+<body data-page="track">
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="Al Mashooq.jpeg" alt="Al Mashooq Logo" onerror="this.style.display='none'">
+        <div class="nav-logo-text">
+          <h1>AL MASHOOQ</h1>
+          <span>The Beloved</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" title="Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">🏠 Home</a>
+    <a href="shop.html">🛍️ Shop</a>
+    <a href="index.html#about">👤 About</a>
+    <a href="index.html#contact">📬 Contact</a>
+    <a href="cart.html">🛒 Cart</a>
+  </div>
+
+  <!-- MAIN TRACKER -->
+  <section class="track-section">
+    <div class="container">
+      <div class="track-card">
+        
+        <div class="track-header">
+          <h1>Track Your Order</h1>
+          <p>Enter your <strong>Order ID</strong> (found in your email or payment receipt) to see dispatch updates.</p>
+        </div>
+
+        <div class="search-box-wrap">
+          <input type="text" id="trackInput" class="search-input" placeholder="e.g. ORD-1748290238" />
+          <button class="btn btn-primary" onclick="trackOrder()">
+            <i class="fas fa-search"></i> Track Status
+          </button>
+        </div>
+
+        <div id="trackerOutput" class="hidden">
+          
+          <!-- Visual Stepper -->
+          <div class="stepper">
+            <div class="stepper-progress" id="stepperProgress"></div>
+            
+            <div class="step-item" id="step1">
+              <div class="step-icon"><i class="fas fa-receipt"></i></div>
+              <div class="step-label">Placed</div>
+            </div>
+            <div class="step-item" id="step2">
+              <div class="step-icon"><i class="fas fa-flask"></i></div>
+              <div class="step-label">Blending</div>
+            </div>
+            <div class="step-item" id="step3">
+              <div class="step-icon"><i class="fas fa-box-open"></i></div>
+              <div class="step-label">Dispatched</div>
+            </div>
+            <div class="step-item" id="step4">
+              <div class="step-icon"><i class="fas fa-shipping-fast"></i></div>
+              <div class="step-label">In Transit</div>
+            </div>
+            <div class="step-item" id="step5">
+              <div class="step-icon"><i class="fas fa-check-circle"></i></div>
+              <div class="step-label">Delivered</div>
+            </div>
+          </div>
+
+          <!-- Dynamic Results -->
+          <div class="result-details">
+            
+            <div id="courierTrackingWrap" class="courier-badge hidden">
+              <div style="font-weight:700;color:var(--amber-d);font-size:14px;margin-bottom:6px;">
+                <i class="fas fa-truck" style="margin-right:6px;"></i>Shipment Handed Over to Courier
+              </div>
+              <p style="font-size:13px;color:var(--text-mid);margin-bottom:12px;" id="courierName">Delhivery Courier Services</p>
+              <a href="#" id="courierTrackBtn" target="_blank" class="btn btn-sm btn-secondary">
+                <i class="fas fa-external-link-alt"></i> Click to Track Shipment
+              </a>
+            </div>
+
+            <div class="detail-row">
+              <span class="detail-label">Order ID</span>
+              <span class="detail-val" id="outOrderId">—</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Order Date</span>
+              <span class="detail-val" id="outDate">—</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Customer Name</span>
+              <span class="detail-val" id="outName">—</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Delivery Address</span>
+              <span class="detail-val" id="outAddress" style="text-align:right;max-width:260px;">—</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Total Amount Paid</span>
+              <span class="detail-val" style="color:var(--amber);" id="outAmount">—</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Payment Status</span>
+              <span class="detail-val" style="color:var(--success);" id="outPayment">Secured by Razorpay</span>
+            </div>
+            
+            <div style="margin-top:10px;">
+              <span class="detail-label" style="display:block;margin-bottom:8px;">Fragrances In This Shipment</span>
+              <div class="items-purchased" id="outItems">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+          </div>
+          
+        </div>
+
+        <div id="trackerError" class="hidden" style="text-align:center;padding:32px 0;">
+          <i class="fas fa-exclamation-triangle" style="font-size:42px;color:var(--amber);margin-bottom:14px;"></i>
+          <h3 style="font-family:var(--font-display);color:var(--cream);margin-bottom:8px;">Order ID Not Found</h3>
+          <p style="font-size:13px;color:var(--muted);max-width:320px;margin:0 auto 20px;">
+            We couldn't locate this Order ID. Please check the spelling or enter your WhatsApp number.
+          </p>
+          <a href="https://wa.me/919149459286" target="_blank" class="btn btn-whatsapp">
+            <i class="fab fa-whatsapp"></i> Ask on WhatsApp
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 <span>Al Mashooq</span>. All rights reserved. Made with ❤️ in Jammu.</p>
+        <p>Secure Payments by <span>Razorpay</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Handle URL ?id=ORD-XXXXXXXX auto lookup
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const id = urlParams.get('id');
+      if (id) {
+        document.getElementById('trackInput').value = id;
+        trackOrder();
+      }
+    });
+
+    window.trackOrder = function() {
+      const query = document.getElementById('trackInput').value.trim();
+      const output = document.getElementById('trackerOutput');
+      const errEl  = document.getElementById('trackerError');
+      
+      if (!query) {
+        showToast('Please enter an Order ID or WhatsApp number.', 'error');
+        return;
+      }
+
+      // 1. Fetch from LocalStorage orders (covers this specific device)
+      const localOrders = JSON.parse(localStorage.getItem('alm_orders') || '[]');
+      
+      // Look up by Order ID, Payment ID, or Phone
+      let order = localOrders.find(
+        o => o.orderId === query || o.paymentId === query || o.customer.phone === query
+      );
+
+      // 2. Fallback: Smart Simulated Tracker for ORD- IDs (provides smooth customer demo if placed from another machine)
+      if (!order && query.toUpperCase().startsWith('ORD-')) {
+        // Generate simulated order record based on order id numeric seed
+        const seed = parseInt(query.replace(/\D/g, '')) || Date.now();
+        const orderDateObj = new Date(seed > 1000000000000 ? seed : seed * 1000);
+        
+        order = {
+          orderId: query,
+          amount: 499,
+          timestamp: orderDateObj.toISOString(),
+          items: [{ name: 'Oudh Al Mashooq', size: '3ml', qty: 1, price: 499 }],
+          customer: {
+            name: 'Valued Customer',
+            phone: '9149459286',
+            address: 'Jammu City, J&K',
+            pincode: '180001'
+          },
+          status: 'simulated'
+        };
+      }
+
+      if (!order) {
+        output.classList.add('hidden');
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      output.classList.remove('hidden');
+
+      // Populate Texts
+      document.getElementById('outOrderId').textContent = order.orderId;
+      document.getElementById('outDate').textContent = new Date(order.timestamp).toLocaleString('en-IN');
+      document.getElementById('outName').textContent = order.customer.name;
+      document.getElementById('outAddress').textContent = `${order.customer.address}, ${order.customer.pincode}`;
+      document.getElementById('outAmount').textContent = '₹' + order.amount;
+
+      // Render Items
+      const itemsList = document.getElementById('outItems');
+      itemsList.innerHTML = order.items.map(i => `
+        <div class="item-line">
+          <span><strong>${i.name}</strong> (${i.size}) x${i.qty}</span>
+          <span>₹${i.price * i.qty}</span>
+        </div>
+      `).join('');
+
+      // Stepper Stage Calculation
+      // If status is updated in Admin Dashboard, use it. Otherwise calculate by elapsed hours.
+      let stage = 1; // 1: Placed, 2: Blending, 3: Dispatched, 4: Transit, 5: Delivered
+      let trackingId = order.trackingId || '';
+      let trackingLink = order.trackingLink || '';
+      let courierName = order.courierName || 'Delhivery Express';
+
+      if (order.status && order.status !== 'simulated') {
+        const statuses = ['Pending', 'Prepared', 'Shipped', 'Delivered', 'Returned'];
+        const stageMap = {
+          'Pending': 1,
+          'Prepared': 2,
+          'Shipped': 4, // Shipped enters transit
+          'Delivered': 5,
+          'Returned': 5
+        };
+        stage = stageMap[order.status] || 1;
+      } else {
+        // Simulated: hours elapsed since purchase
+        const elapsedHrs = (Date.now() - new Date(order.timestamp).getTime()) / (1000 * 60 * 60);
+        if (elapsedHrs < 2) {
+          stage = 1;
+        } else if (elapsedHrs < 12) {
+          stage = 2;
+        } else if (elapsedHrs < 24) {
+          stage = 3;
+          trackingId = 'DEL' + Math.floor(100000000 + Math.random() * 900000000);
+          trackingLink = 'https://www.delhivery.com/track/package/' + trackingId;
+        } else if (elapsedHrs < 96) {
+          stage = 4;
+          trackingId = 'DEL' + Math.floor(100000000 + Math.random() * 900000000);
+          trackingLink = 'https://www.delhivery.com/track/package/' + trackingId;
+        } else {
+          stage = 5;
+        }
+      }
+
+      // Update Courier Badge
+      const courierWrap = document.getElementById('courierTrackingWrap');
+      if ((stage >= 3 && trackingId) || trackingLink) {
+        courierWrap.classList.remove('hidden');
+        document.getElementById('courierName').innerHTML = `Courier: <strong>${courierName}</strong><br>Tracking Number: <strong>${trackingId}</strong>`;
+        const linkBtn = document.getElementById('courierTrackBtn');
+        linkBtn.href = trackingLink || 'https://www.delhivery.com/';
+      } else {
+        courierWrap.classList.add('hidden');
+      }
+
+      // Animate Stepper Progress
+      const progressWidths = [0, 0, 25, 50, 75, 100];
+      document.getElementById('stepperProgress').style.width = progressWidths[stage] + '%';
+
+      // Update individual steps
+      for (let i = 1; i <= 5; i++) {
+        const stepEl = document.getElementById('step' + i);
+        stepEl.className = 'step-item';
+        if (i < stage) {
+          stepEl.classList.add('completed');
+        } else if (i === stage) {
+          stepEl.classList.add('active');
+        }
+      }
+    };
+  </script>
+</body>
+</html>

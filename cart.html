@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Cart — Al Mashooq</title>
+  <meta name="description" content="Review your cart and checkout securely with Razorpay — UPI, Cards, Net Banking accepted." />
+  <link rel="icon" href="Al Mashooq.jpeg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Razorpay SDK -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="cart">
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="Al Mashooq.jpeg" alt="Al Mashooq Logo" onerror="this.style.display='none'">
+        <div class="nav-logo-text">
+          <h1>AL MASHOOQ</h1>
+          <span>The Beloved</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="track.html">Track Order</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" title="Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">🏠 Home</a>
+    <a href="shop.html">🛍️ Shop</a>
+    <a href="index.html#about">👤 About</a>
+    <a href="index.html#contact">📬 Contact</a>
+    <a href="track.html">🚚 Track Order</a>
+    <a href="cart.html">🛒 Cart</a>
+  </div>
+
+  <!-- CART SECTION -->
+  <section class="cart-section">
+    <div class="container">
+
+      <!-- Breadcrumb -->
+      <div class="breadcrumb" style="justify-content:flex-start;margin-bottom:32px;">
+        <a href="index.html">Home</a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="shop.html">Shop</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Cart</span>
+      </div>
+
+      <!-- Cart Empty State -->
+      <div class="cart-empty hidden" id="cartEmpty">
+        <i class="fas fa-shopping-bag"></i>
+        <h3>Your cart is empty</h3>
+        <p>Add some beautiful attars to get started!</p>
+        <a href="shop.html" class="btn btn-primary btn-lg">
+          <i class="fas fa-shopping-bag"></i> Explore Attars
+        </a>
+        <div style="margin-top:16px;">
+          <a href="https://wa.me/919149459286?text=Assalamu+Alaikum!+I+need+help+choosing+an+attar."
+             class="btn btn-whatsapp" target="_blank">
+            <i class="fab fa-whatsapp"></i> Need Help? WhatsApp Us
+          </a>
+        </div>
+      </div>
+
+      <div class="cart-layout" id="cartMain">
+
+        <!-- LEFT: CART ITEMS + DELIVERY FORM -->
+        <div>
+          <div class="cart-header-row">
+            <h2>Shopping Cart</h2>
+            <button class="btn btn-sm"
+              style="background:none;border:1px solid var(--border);color:var(--muted);border-radius:var(--r-sm);"
+              onclick="clearCart()">
+              <i class="fas fa-trash"></i> Clear All
+            </button>
+          </div>
+
+          <div class="cart-items-list" id="cartItemsList">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Continue Shopping -->
+          <div style="margin-top:20px;">
+            <a href="shop.html" style="color:var(--amber);font-size:14px;display:inline-flex;align-items:center;gap:6px;">
+              <i class="fas fa-arrow-left"></i> Continue Shopping
+            </a>
+          </div>
+
+          <!-- DELIVERY DETAILS FORM — moved here so it's always visible -->
+          <div class="checkout-form" id="checkoutSection" style="margin-top:28px;">
+            <h3><i class="fas fa-map-marker-alt" style="color:var(--amber);margin-right:8px;"></i>Delivery Details</h3>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cust-name">Full Name *</label>
+                <input type="text" id="cust-name" class="form-control" placeholder="Your full name" required />
+              </div>
+              <div class="form-group">
+                <label for="cust-phone">WhatsApp Number *</label>
+                <input type="tel" id="cust-phone" class="form-control" placeholder="10-digit mobile" required maxlength="10" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cust-email">Email (for receipt)</label>
+              <input type="email" id="cust-email" class="form-control" placeholder="your@email.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="cust-address">Full Delivery Address *</label>
+              <textarea id="cust-address" class="form-control" rows="3"
+                placeholder="House/Flat No., Street, Area, City, State" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="cust-pincode">Pincode *</label>
+              <input type="text" id="cust-pincode" class="form-control" placeholder="6-digit pincode" maxlength="6" required />
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: ORDER SUMMARY + PAY BUTTON -->
+        <div>
+          <div class="order-summary" id="orderSummary">
+            <h3>Order Summary</h3>
+
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="summarySubtotal">₹0</span>
+            </div>
+            <div class="summary-row">
+              <span>Delivery <small style="color:var(--muted);font-size:11px;">(Free on ₹599+)</small></span>
+              <span id="summaryShipping">₹49</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <span id="summaryTotal">₹0</span>
+            </div>
+
+            <!-- Secure badges -->
+            <div style="margin-top:20px;padding:14px;background:var(--dark);border-radius:var(--r-sm);text-align:center;border:1px solid var(--border);">
+              <div style="font-size:11px;color:var(--muted);margin-bottom:10px;letter-spacing:1.5px;text-transform:uppercase;">
+                Secure Payment via
+              </div>
+              <div style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;">
+                <span style="color:var(--amber);font-size:13px;font-weight:600;">
+                  <i class="fas fa-shield-alt" style="margin-right:4px;"></i>Razorpay
+                </span>
+                <span style="color:var(--muted-l);font-size:12px;">UPI</span>
+                <span style="color:var(--muted-l);font-size:12px;">Cards</span>
+                <span style="color:var(--muted-l);font-size:12px;">NetBanking</span>
+                <span style="color:var(--muted-l);font-size:12px;">Wallets</span>
+              </div>
+            </div>
+
+            <!-- PAY BUTTON — right here, always visible -->
+            <button class="btn btn-primary btn-full btn-lg" id="payBtn"
+              onclick="proceedToPayment()"
+              style="margin-top:16px;border-radius:var(--r-sm);">
+              <i class="fas fa-lock"></i> Pay Securely with Razorpay
+            </button>
+
+            <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:10px;">
+              <i class="fas fa-shield-alt" style="color:var(--amber);"></i>
+              Your payment is 100% secured by Razorpay.
+            </p>
+
+            <!-- WhatsApp alt -->
+            <button onclick="orderWhatsAppCart()" class="btn btn-whatsapp btn-full"
+              style="margin-top:10px;border-radius:var(--r-sm);">
+              <i class="fab fa-whatsapp"></i> Order via WhatsApp Instead
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 <span>Al Mashooq</span>. All rights reserved. Made with ❤️ in Jammu. <a href="admin.html" style="opacity: 0.15; font-size: 11px; margin-left: 8px; color: inherit;" title="Staff Login">🔑 Admin</a></p>
+        <p>Secure Payments by <span>Razorpay</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="razorpay.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

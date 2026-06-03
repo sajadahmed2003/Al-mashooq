@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Return Policy & Procedures — Al Mashooq</title>
+  <meta name="description" content="Read our transparent 7-day return policy and submit a return request for replacement or refund." />
+  <link rel="icon" href="Al Mashooq.jpeg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .returns-section { padding: 120px 0 80px; background: var(--deep); }
+    .returns-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: start; }
+    
+    .policy-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 40px; box-shadow: var(--shadow-card);
+    }
+    .policy-box h1 { font-family: var(--font-display); font-size: 32px; color: var(--cream); margin-bottom: 16px; }
+    .policy-box h2 { font-family: var(--font-display); font-size: 20px; color: var(--amber-d); margin: 24px 0 12px; }
+    .policy-box p { color: var(--text-mid); font-size: 14px; line-height: 1.8; margin-bottom: 14px; }
+    .policy-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .policy-list li { font-size: 13.5px; color: var(--text-mid); display: flex; gap: 10px; align-items: flex-start; }
+    .policy-list i { color: var(--amber); margin-top: 4px; font-size: 12px; }
+    
+    .warehouse-badge {
+      background: var(--dark); border: 1px dashed var(--border);
+      border-radius: var(--r-sm); padding: 18px; margin-top: 24px;
+    }
+    .warehouse-badge h4 { font-size: 13px; font-weight: 700; color: var(--cream); margin-bottom: 6px; letter-spacing: 0.5px; text-transform: uppercase; }
+    .warehouse-badge p { font-size: 12.5px; color: var(--muted-l); line-height: 1.6; margin-bottom: 0; }
+    
+    .form-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 40px; box-shadow: var(--shadow-deep);
+    }
+    .form-card h3 { font-family: var(--font-display); font-size: 24px; color: var(--cream); margin-bottom: 24px; }
+  </style>
+</head>
+<body data-page="returns">
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="Al Mashooq.jpeg" alt="Al Mashooq Logo" onerror="this.style.display='none'">
+        <div class="nav-logo-text">
+          <h1>AL MASHOOQ</h1>
+          <span>The Beloved</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" title="Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">🏠 Home</a>
+    <a href="shop.html">🛍️ Shop</a>
+    <a href="index.html#about">👤 About</a>
+    <a href="index.html#contact">📬 Contact</a>
+    <a href="cart.html">🛒 Cart</a>
+  </div>
+
+  <!-- MAIN RETURN SECTION -->
+  <section class="returns-section">
+    <div class="container">
+      <div class="returns-grid">
+        
+        <!-- POLICY BLOCK -->
+        <div class="policy-box">
+          <h1>Return & Refund Policy</h1>
+          <p>
+            At **Al Mashooq**, we take immense pride in crafting premium, pure botanical attars. However, your complete satisfaction is our foremost priority. If you face any issues with your order, our return process is designed to be simple, transparent, and hassle-free.
+          </p>
+
+          <h2>Conditions for Returns</h2>
+          <ul class="policy-list">
+            <li>
+              <i class="fas fa-check-circle"></i>
+              <span><strong>7-Day Return Window:</strong> You must request a return within 7 calendar days of order delivery.</span>
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Seal Intact:</strong> The attar bottle must be unused, sealed, and kept in its original premium wooden/glass packaging.</span>
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Damaged or Leaking Items:</strong> If the product arrives leaking or physically damaged during transit, we will send an immediate free replacement with no extra shipping fees.</span>
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Change of Mind:</strong> If you change your mind or dislike a scent profile, you can return it, but a nominal return pickup and logistics fee of ₹60 is deducted from the refund.</span>
+            </li>
+          </ul>
+
+          <h2>Return Procedure Steps</h2>
+          <ul class="policy-list">
+            <li>
+              <i class="fas fa-circle-notch"></i>
+              <span><strong>Step 1:</strong> Fill out the Return Form on this page to log your request.</span>
+            </li>
+            <li>
+              <i class="fas fa-circle-notch"></i>
+              <span><strong>Step 2:</strong> Press the WhatsApp button after submission to send us a direct message for quick review.</span>
+            </li>
+            <li>
+              <i class="fas fa-circle-notch"></i>
+              <span><strong>Step 3:</strong> We arrange a reverse pickup from your pincode through Delhivery Courier.</span>
+            </li>
+            <li>
+              <i class="fas fa-circle-notch"></i>
+              <span><strong>Step 4:</strong> Once the package reaches our Jammu warehouse and is inspected, the refund is processed directly back to your original payment account (UPI / Card / Wallet) within 24-48 hours.</span>
+            </li>
+          </ul>
+
+          <div class="warehouse-badge">
+            <h4><i class="fas fa-warehouse" style="margin-right:6px;color:var(--amber);"></i>Jammu Warehouse Address</h4>
+            <p>
+              Al Mashooq Fragrance Collection<br>
+              Attn: Return & Exchange Desk<br>
+              Jammu City, Jammu & Kashmir - 180001, India<br>
+              Contact Support: +91 91494 59286
+            </p>
+          </div>
+        </div>
+
+        <!-- RETURN FORM -->
+        <div class="form-card">
+          <h3>Request a Return</h3>
+          
+          <form id="returnRequestForm" onsubmit="handleReturnSubmit(event)" novalidate>
+            <div class="form-group">
+              <label for="ret-order-id">Order ID *</label>
+              <input type="text" id="ret-order-id" class="form-control" placeholder="e.g. ORD-1748290238" required />
+            </div>
+
+            <div class="form-group">
+              <label for="ret-name">Full Name *</label>
+              <input type="text" id="ret-name" class="form-control" placeholder="Enter your name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="ret-phone">WhatsApp Number *</label>
+              <input type="tel" id="ret-phone" class="form-control" placeholder="10-digit mobile" required maxlength="10" />
+            </div>
+
+            <div class="form-group">
+              <label for="ret-email">Email Address</label>
+              <input type="email" id="ret-email" class="form-control" placeholder="your@email.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="ret-reason">Reason for Return *</label>
+              <select id="ret-reason" class="form-control" required style="cursor:pointer;">
+                <option value="" disabled selected>Select a reason</option>
+                <option value="Damaged / Leaking on arrival">Leaking or damaged on arrival</option>
+                <option value="Wrong Item Received">Wrong item/fragrance shipped</option>
+                <option value="Fragrance profile disliked">Fragrance profile disliked (seal intact)</option>
+                <option value="Other">Other reason</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ret-comments">Brief Explanation *</label>
+              <textarea id="ret-comments" class="form-control" rows="4" placeholder="Explain the issue..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full btn-lg" id="retSubmitBtn">
+              <i class="fas fa-paper-plane"></i> Submit Return Request
+            </button>
+          </form>
+
+          <div id="returnSuccessBlock" class="hidden" style="text-align:center;padding:24px 0;">
+            <i class="fas fa-check-circle" style="font-size:48px;color:var(--success);margin-bottom:16px;"></i>
+            <h4 style="color:var(--cream);margin-bottom:8px;">Return Logged Successfully</h4>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:20px;">
+              Your return has been logged in our system. Please click below to send your details directly on WhatsApp to expedite pickup approval.
+            </p>
+            <a href="#" id="returnWhatsappBtn" target="_blank" class="btn btn-whatsapp btn-full">
+              <i class="fab fa-whatsapp"></i> Confirm via WhatsApp
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 <span>Al Mashooq</span>. All rights reserved. Made with ❤️ in Jammu.</p>
+        <p>Secure Payments by <span>Razorpay</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Handle form submission
+    window.handleReturnSubmit = function(event) {
+      event.preventDefault();
+      
+      const form = document.getElementById('returnRequestForm');
+      const orderId  = document.getElementById('ret-order-id').value.trim();
+      const name     = document.getElementById('ret-name').value.trim();
+      const phone    = document.getElementById('ret-phone').value.trim();
+      const email    = document.getElementById('ret-email').value.trim();
+      const reason   = document.getElementById('ret-reason').value;
+      const comments = document.getElementById('ret-comments').value.trim();
+
+      if (!orderId || !name || !phone || !reason || !comments) {
+        showToast('Please fill out all required fields.', 'error');
+        return;
+      }
+
+      // Create return record
+      const returnRecord = {
+        returnId: 'RET-' + Date.now(),
+        orderId,
+        name,
+        phone,
+        email,
+        reason,
+        comments,
+        status: 'Pending',
+        timestamp: new Date().toISOString()
+      };
+
+      // Save return to local storage for Admin Dashboard
+      const returns = JSON.parse(localStorage.getItem('alm_returns') || '[]');
+      returns.push(returnRecord);
+      localStorage.setItem('alm_returns', JSON.stringify(returns));
+
+      // Trigger EmailJS notification if active
+      if (typeof emailjs !== 'undefined' && window.EMAILJS_PUBLIC_KEY !== 'demo_public_key') {
+        const params = {
+          to_email: 'razia27sajad2003@gmail.com',
+          customer_name: name,
+          customer_phone: phone,
+          order_id: orderId,
+          items_list: `Return Reason: ${reason}\nComments: ${comments}`,
+          total: 'Return Request',
+          order_date: new Date(returnRecord.timestamp).toLocaleString('en-IN')
+        };
+        emailjs.send(
+          window.EMAILJS_SERVICE_ID,
+          window.EMAILJS_ORDER_TEMPLATE_ID,
+          params
+        ).catch(err => console.warn('Return email log failed:', err));
+      }
+
+      // Generate WhatsApp link
+      const text = `Assalamu Alaikum! I need to request a product return/replacement for my Al Mashooq order.
+
+*Return details:*
+- *Order ID:* ${orderId}
+- *Customer Name:* ${name}
+- *WhatsApp Mobile:* ${phone}
+- *Reason:* ${reason}
+- *Comments:* ${comments}
+
+Please arrange pickup. JazakAllah Khair!`;
+
+      const whatsappUrl = `https://wa.me/919149459286?text=${encodeURIComponent(text)}`;
+      document.getElementById('returnWhatsappBtn').href = whatsappUrl;
+
+      // Toggle UI visibility
+      form.classList.add('hidden');
+      document.getElementById('returnSuccessBlock').classList.remove('hidden');
+      showToast('Return request submitted!', 'success');
+    };
+  </script>
+</body>
+</html>

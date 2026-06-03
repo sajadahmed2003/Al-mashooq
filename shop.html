@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop All Attars — Al Mashooq</title>
+  <meta name="description" content="Browse all premium attars, luxury oud fragrances, budget-friendly perfume oils, and Keffiyeh collection from Al Mashooq, Jammu." />
+  <link rel="icon" href="Al Mashooq.jpeg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="shop">
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="Al Mashooq.jpeg" alt="Al Mashooq Logo" onerror="this.style.display='none'">
+        <div class="nav-logo-text">
+          <h1>AL MASHOOQ</h1>
+          <span>The Beloved</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html" class="active">Shop</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="track.html">Track Order</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" title="Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">🏠 Home</a>
+    <a href="shop.html">🛍️ Shop</a>
+    <a href="index.html#about">👤 About</a>
+    <a href="index.html#contact">📬 Contact</a>
+    <a href="track.html">🚚 Track Order</a>
+    <a href="cart.html">🛒 Cart</a>
+  </div>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Shop</span>
+      </div>
+      <h1>Our Attar Collection</h1>
+      <p>All fragrances — 100% pure, alcohol-free, handcrafted</p>
+    </div>
+  </div>
+
+  <!-- SHOP LAYOUT -->
+  <section class="section-pad" style="background:var(--deep);">
+    <div class="container">
+
+      <!-- Toolbar -->
+      <div class="shop-toolbar">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <button class="btn filter-toggle-btn" id="filterToggleBtn">
+            <i class="fas fa-sliders-h"></i> Filters
+          </button>
+          <div class="shop-results-count">
+            Showing <span id="resultsCount">0</span> products
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <label style="font-size:13px;color:var(--muted);">Sort by:</label>
+          <select class="sort-select" id="sortSelect">
+            <option value="default">Default</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Best Rated</option>
+            <option value="newest">Newest</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="shop-layout">
+
+        <!-- FILTER SIDEBAR -->
+        <aside class="filter-sidebar" id="filterSidebar">
+          <h3><i class="fas fa-filter" style="margin-right:8px;"></i>Filters</h3>
+
+          <div class="filter-group">
+            <h4>Category</h4>
+            <label class="filter-checkbox">
+              <input type="checkbox" class="cat-filter" value="premium">
+              Premium Attars
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" class="cat-filter" value="luxury">
+              Luxury Attars
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" class="cat-filter" value="budget">
+              Budget-Friendly
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" class="cat-filter" value="keffiyeh">
+              Keffiyeh Collection
+            </label>
+          </div>
+
+          <div class="filter-group">
+            <h4>Max Price (3ml)</h4>
+            <div class="price-range-display">
+              <span>₹0</span>
+              <span id="priceDisplay">₹999</span>
+            </div>
+            <input type="range" class="price-range-slider" id="priceMax"
+              min="300" max="999" value="999" step="50">
+          </div>
+
+          <div class="filter-group">
+            <h4>Scent Type</h4>
+            <label class="filter-checkbox">
+              <input type="checkbox" class="scent-filter" value="Oudh"> Oudh / Oud
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" class="scent-filter" value="Rose"> Rose / Floral
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" class="scent-filter" value="Musk"> Musk
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" class="scent-filter" value="Sandalwood"> Sandalwood
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" class="scent-filter" value="Amber"> Amber / Woody
+            </label>
+          </div>
+
+          <button class="btn btn-outline btn-full" onclick="clearFilters()" style="margin-top:8px;border-radius:var(--r-sm);">
+            <i class="fas fa-times"></i> Clear Filters
+          </button>
+        </aside>
+
+        <!-- PRODUCT GRID -->
+        <div>
+          <div class="product-grid" id="shopGrid">
+            <div class="spinner" style="grid-column:1/-1;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="Al Mashooq.jpeg" alt="Al Mashooq" onerror="this.style.display='none'">
+            <h2>AL MASHOOQ</h2>
+          </div>
+          <p>Pure, handcrafted attars. Alcohol-free, long-lasting, unforgettable.</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/sajad_says" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/919149459286" target="_blank" class="social-link"><i class="fab fa-whatsapp"></i></a>
+            <a href="mailto:razia27sajad2003@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="shop.html">All Attars</a></li>
+            <li><a href="shop.html">Premium Attars</a></li>
+            <li><a href="shop.html">Luxury Attars</a></li>
+            <li><a href="shop.html">Budget-Friendly</a></li>
+            <li><a href="shop.html">Keffiyeh Collection</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="index.html#contact">Contact Us</a></li>
+            <li><a href="https://wa.me/919149459286" target="_blank">WhatsApp Order</a></li>
+            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="cart.html">My Cart</a></li>
+            <li><a href="track.html">Track Order</a></li>
+            <li><a href="returns.html">Returns & Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="https://wa.me/919149459286" target="_blank">+91 91494 59286</a></li>
+            <li><a href="mailto:razia27sajad2003@gmail.com">razia27sajad2003@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/sajad_says" target="_blank">@sajad_says</a></li>
+            <li><span>Jammu, J&K, India</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 <span>Al Mashooq</span>. All rights reserved. <a href="admin.html" style="opacity: 0.15; font-size: 11px; margin-left: 8px; color: inherit;" title="Staff Login">🔑 Admin</a></p>
+        <p>Secure Payments by <span>Razorpay</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Handle URL param ?cat=premium to auto-check filter
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const cat = urlParams.get('cat');
+      if (cat) {
+        const cb = document.querySelector(`.cat-filter[value="${cat}"]`);
+        if (cb) cb.checked = true;
+      }
+    });
+
+    window.clearFilters = function() {
+      document.querySelectorAll('.cat-filter, .scent-filter').forEach(cb => cb.checked = false);
+      const priceMax = document.getElementById('priceMax');
+      const priceDisplay = document.getElementById('priceDisplay');
+      if (priceMax) { priceMax.value = 999; if (priceDisplay) priceDisplay.textContent = '₹999'; }
+      document.getElementById('sortSelect').value = 'default';
+      initShopPage && initShopPage();
+    };
+  </script>
+</body>
+</html>
